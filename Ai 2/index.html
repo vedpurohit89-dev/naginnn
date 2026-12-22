@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nagin 💗</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg,#ffe0ed,#e8ddff,#fff0f5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow-x: hidden;
+  color: #874c72;
+}
+
+.screen {
+  width: 100%;
+  padding: 25px;
+  animation: fade 1s ease;
+}
+
+.hidden { display: none; }
+
+h1 { font-size: 32px; }
+p { font-size: 18px; line-height: 1.6; }
+
+input {
+  padding: 13px;
+  border: 1px solid #e8a5c4;
+  border-radius: 25px;
+  text-align: center;
+  font-size: 16px;
+  width: 220px;
+  outline: none;
+}
+
+button {
+  display: block;
+  margin: 18px auto;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 25px;
+  background: #e889b5;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.egg {
+  width: 155px;
+  height: 210px;
+  background: linear-gradient(#fff 50%,#f47eaa 50%);
+  border-radius: 50% / 45%;
+  margin: 35px auto;
+  position: relative;
+  box-shadow: 0 12px 25px #bd779955;
+  cursor: pointer;
+  animation: bounce 1.5s infinite alternate;
+}
+
+.egg:after {
+  content: "KINDER JOY";
+  position: absolute;
+  top: 45%;
+  left: 0;
+  width: 100%;
+  font-size: 17px;
+  font-weight: bold;
+  color: #a44d76;
+}
+
+.eggTop,.eggBottom {
+  position: absolute;
+  left: 50%;
+  width: 150px;
+  height: 100px;
+  background: #fff;
+  border-radius: 100px 100px 15px 15px;
+  transform: translateX(-50%);
+}
+
+.eggTop { top: 0; }
+.eggBottom {
+  bottom: 0;
+  background: #f47eaa;
+  border-radius: 15px 15px 100px 100px;
+}
+
+.open .eggTop {
+  animation: topOpen 1s forwards;
+}
+
+.open .eggBottom {
+  animation: bottomOpen 1s forwards;
+}
+
+@keyframes topOpen {
+  to { transform: translate(-50%,-130px) rotate(-25deg); opacity:0; }
+}
+
+@keyframes bottomOpen {
+  to { transform: translate(-50%,130px) rotate(25deg); opacity:0; }
+}
+
+@keyframes bounce {
+  to { transform: translateY(-12px); }
+}
+
+@keyframes fade {
+  from { opacity:0; transform:translateY(15px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.message {
+  animation: fade 2s ease;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 5s linear infinite;
+  font-size: 22px;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to { transform:translateY(-110vh) rotate(360deg); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="lock" class="screen">
+  <h1>Hey Nagin 🦋</h1>
+  <p>A little surprise is waiting for you...</p>
+  <p>Hint: Tera sabse ganda nickname 🤭</p>
+  <input id="pass" type="password" placeholder="Enter password">
+  <button onclick="unlock()">Unlock 💗</button>
+  <p id="error"></p>
+</div>
+
+<div id="birthday" class="screen hidden">
+  <h1>Something special for you 💕</h1>
+  <p>Tap the Kinder Joy!</p>
+  <div class="egg" onclick="openEgg()"></div>
+</div>
+
+<div id="reveal" class="screen hidden">
+  <div class="eggTop" id="eggTop"></div>
+  <div class="eggBottom" id="eggBottom"></div>
+
+  <div id="message" class="message hidden">
+    <h1>Happiest 17th Ichchha ❤️</h1>
+    <p>
+      May your smile never fade,<br>
+      may your dreams come true,<br>
+      and may this year bring you<br>
+      countless reasons to be happy. ✨
+    </p>
+    <p>Stay the way you are. 💗</p>
+    <h3>— Your Sarp Mitrr 🐍</h3>
+  </div>
+</div>
+
+<script>
+function unlock() {
+  if(document.getElementById("pass").value.toLowerCase() === "nagin") {
+    document.getElementById("lock").classList.add("hidden");
+    document.getElementById("birthday").classList.remove("hidden");
+  } else {
+    document.getElementById("error").innerText = "Wrong password 🤭";
+  }
+}
+
+function openEgg() {
+  document.getElementById("birthday").classList.add("hidden");
+  document.getElementById("reveal").classList.remove("hidden");
+  document.getElementById("reveal").classList.add("open");
+
+  setTimeout(() => {
+    document.getElementById("message").classList.remove("hidden");
+    for(let i=0;i<18;i++) {
+      let h=document.createElement("div");
+      h.className="heart";
+      h.innerHTML="💗";
+      h.style.left=Math.random()*100+"%";
+      h.style.animationDelay=Math.random()*3+"s";
+      document.body.appendChild(h);
+    }
+  },1100);
+}
+</script>
+
+</body>
+</html>
